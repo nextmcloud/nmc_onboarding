@@ -1,0 +1,16 @@
+.idea
+*.iml
+/vendor/
+/build/
+node_modules/
+/.php_cs.cache
+/.php-cs-fixer.cache
+/lib/Vendor
+tests/.phpunit.result.cache
+/vendor-bin/mozart/vendor
+.DS_Store
+/css/**/*.css.map
+/js/**/*.mjs.map
+/js/**/*.mjs.map.license
+/dist/
+node_modules
