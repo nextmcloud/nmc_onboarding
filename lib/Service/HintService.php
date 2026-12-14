@@ -96,6 +96,11 @@ class HintService {
 		}
 	}
 
+	/** Stops all hints; the seen flags are kept. */
+	public function disable(string $userId): void {
+		$this->userConfig->setValueBool($userId, Application::APP_ID, self::KEY_ENABLED, false);
+	}
+
 	public function getCutoff(): int {
 		return $this->appConfig->getValueInt(Application::APP_ID, 'hints_cutoff', 0);
 	}

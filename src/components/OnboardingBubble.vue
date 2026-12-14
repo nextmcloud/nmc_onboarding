@@ -54,6 +54,10 @@ export default {
 			type: String,
 			default: 'bottom',
 		},
+		distance: {
+			type: Number,
+			default: 16,
+		},
 		title: {
 			type: String,
 			required: true,
@@ -124,7 +128,7 @@ export default {
 				placement: this.placement,
 				strategy: 'fixed',
 				middleware: [
-					offset(12),
+					offset(this.distance),
 					flip(),
 					shift({ padding: 16 }),
 					arrow({ element: this.$refs.arrow, padding: 16 }),
@@ -154,7 +158,7 @@ export default {
 	// No ODS token matches the design's green; keep it in one place.
 	--nmc-onboarding-bubble-background: #93de8b;
 	--nmc-onboarding-bubble-text: #000;
-	--nmc-onboarding-arrow-size: 16px;
+	--nmc-onboarding-arrow-size: 8px;
 
 	position: fixed;
 	top: 0;
@@ -164,11 +168,10 @@ export default {
 	width: 336px;
 	max-width: calc(100vw - 32px);
 	padding: 16px;
-	border-radius: var(--border-radius-large, 8px);
+	border-radius: var(--radius-extra-small, 6px);
 	background-color: var(--nmc-onboarding-bubble-background);
 	color: var(--nmc-onboarding-bubble-text);
 	overflow-wrap: break-word;
-	hyphens: auto;
 
 	&__header {
 		display: flex;

@@ -109,6 +109,7 @@ const mountBubble = () => {
 					hintId: state.hintId,
 					anchor: state.anchor,
 					placement: HINTS[state.hintId].placement,
+					distance: HINTS[state.hintId].distance,
 					title: HINTS[state.hintId].title(),
 					text: HINTS[state.hintId].text(),
 				},

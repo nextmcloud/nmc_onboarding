@@ -11,16 +11,28 @@ declare(strict_types=1);
 namespace OCA\NMC_Onboarding\Settings;
 
 use OCA\NMC_Onboarding\AppInfo\Application;
+use OCA\NMC_Onboarding\Service\HintService;
 use OCP\AppFramework\Http\TemplateResponse;
+use OCP\IUserSession;
 use OCP\Settings\ISettings;
 use OCP\Util;
 
 class Personal implements ISettings {
 
+	public function __construct(
+		private HintService $hintService,
+		private IUserSession $userSession,
+	) {
+	}
+
 	public function getForm(): TemplateResponse {
+		$user = $this->userSession->getUser();
+
 		Util::addScript(Application::APP_ID, Application::APP_ID . '-settings');
 		Util::addStyle(Application::APP_ID, Application::APP_ID . '-style');
-		return new TemplateResponse(Application::APP_ID, 'personal');
+		return new TemplateResponse(Application::APP_ID, 'personal', [
+			'showTips' => $user !== null && $this->hintService->getPendingHints($user) !== [],
+		]);
 	}
 
 	/** The "appearance" section is registered by nmcsettings. */

@@ -5,11 +5,11 @@
         "Ready to share?": "Bereit zum Teilen?",
         "Would you like to share your file or folder with others? This button lets you decide how and with whom you share your content.": "Möchten Sie Ihre Datei oder Ihren Ordner mit anderen teilen? Über diesen Button entscheiden Sie, wie und mit wem Sie Ihre Inhalte teilen möchten.",
         "Close hint": "Hinweis schließen",
-        "Hints & tips": "Hinweise & Tipps",
-        "Tips explain the main features of MagentaCLOUD when you use them for the first time. Show them again to see all tips once more.": "Tipps erklären Ihnen die wichtigsten Funktionen der MagentaCLOUD, wenn Sie sie zum ersten Mal nutzen. Zeigen Sie sie erneut an, um alle Tipps noch einmal zu sehen.",
-        "Show tips again": "Tipps erneut anzeigen",
         "Tips will appear again as soon as you use the respective feature.": "Tipps erscheinen wieder, sobald Sie die jeweilige Funktion nutzen.",
-        "Your setting could not be saved. Please try again later.": "Ihre Einstellung konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut."
+        "Your setting could not be saved. Please try again later.": "Ihre Einstellung konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut.",
+        "Show hints & tips": "Hinweise & Tipps anzeigen",
+        "Enable this option to see all tips and hints once more. They will appear again when you use the respective feature.": "Aktivieren Sie diese Option, um alle Tipps und Hinweise noch einmal zu sehen. Sie erscheinen dann erneut, wenn Sie die jeweilige Funktion nutzen.",
+        "Show tips & hints": "Zeige Tipps & Hinweise an"
     },
     "pluralForm": "nplurals=2; plural=(n != 1);"
 }

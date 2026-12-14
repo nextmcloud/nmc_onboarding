@@ -44,14 +44,19 @@ class HintController extends Controller {
 		return new DataResponse([]);
 	}
 
+	/** Enabling shows every hint again at its trigger, disabling stops them. */
 	#[NoAdminRequired]
-	#[FrontpageRoute(verb: 'POST', url: '/hints/reset')]
-	public function reset(): DataResponse {
+	#[FrontpageRoute(verb: 'PUT', url: '/hints/enabled')]
+	public function setEnabled(bool $enabled): DataResponse {
 		if ($this->userId === null) {
 			return new DataResponse([], Http::STATUS_UNAUTHORIZED);
 		}
 
-		$this->hintService->reset($this->userId);
+		if ($enabled) {
+			$this->hintService->reset($this->userId);
+		} else {
+			$this->hintService->disable($this->userId);
+		}
 		return new DataResponse([]);
 	}
 }

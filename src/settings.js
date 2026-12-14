@@ -11,26 +11,30 @@ import { generateUrl } from '@nextcloud/router'
 import './settings.scss'
 
 const init = () => {
-	const button = document.getElementById('nmc-onboarding-show-tips')
+	const checkbox = document.getElementById('nmc-onboarding-show-tips')
 	const status = document.getElementById('nmc-onboarding-status')
 	const error = document.getElementById('nmc-onboarding-error')
-	if (!button || !status || !error) {
+	if (!checkbox || !status || !error) {
 		return
 	}
 
-	button.addEventListener('click', async () => {
-		button.disabled = true
+	checkbox.addEventListener('change', async () => {
+		const enabled = checkbox.checked
+		checkbox.disabled = true
 		status.textContent = ''
 		error.textContent = ''
 
 		try {
-			await axios.post(generateUrl('/apps/nmc_onboarding/hints/reset'))
-			status.textContent = t('nmc_onboarding', 'Tips will appear again as soon as you use the respective feature.')
+			await axios.put(generateUrl('/apps/nmc_onboarding/hints/enabled'), { enabled })
+			if (enabled) {
+				status.textContent = t('nmc_onboarding', 'Tips will appear again as soon as you use the respective feature.')
+			}
 		} catch (exception) {
-			console.error('[nmc_onboarding] Failed to reset hints', exception)
+			console.error('[nmc_onboarding] Failed to save hint setting', exception)
+			checkbox.checked = !enabled
 			error.textContent = t('nmc_onboarding', 'Your setting could not be saved. Please try again later.')
 		} finally {
-			button.disabled = false
+			checkbox.disabled = false
 		}
 	})
 }
