@@ -4,6 +4,7 @@
 		:aria-labelledby="titleId"
 		:aria-describedby="textId"
 		:data-side="side"
+		:data-variant="variant"
 		:style="bubbleStyle">
 		<div class="nmc-onboarding-bubble__header">
 			<h2 :id="titleId" class="nmc-onboarding-bubble__title">
@@ -54,9 +55,20 @@ export default {
 			type: String,
 			default: 'bottom',
 		},
+		/** Anything floating-ui's offset() accepts. */
 		distance: {
-			type: Number,
+			type: [Number, Object, Function],
 			default: 16,
+		},
+		/** Pins the arrow this far from the bubble's start edge. */
+		arrowInset: {
+			type: Number,
+			default: null,
+		},
+		variant: {
+			type: String,
+			default: 'green',
+			validator: (value) => ['green', 'lime', 'mint'].includes(value),
 		},
 		title: {
 			type: String,
@@ -98,9 +110,11 @@ export default {
 				return {}
 			}
 			const { arrowX, arrowY } = this.position
+			const isVertical = this.side === 'top' || this.side === 'bottom'
+			const inset = this.arrowInset != null ? `${this.arrowInset}px` : null
 			return {
-				left: arrowX != null ? `${arrowX}px` : '',
-				top: arrowY != null ? `${arrowY}px` : '',
+				left: isVertical && inset ? inset : (arrowX != null ? `${arrowX}px` : ''),
+				top: !isVertical && inset ? inset : (arrowY != null ? `${arrowY}px` : ''),
 				[OPPOSITE_SIDE[this.side]]: 'calc(var(--nmc-onboarding-arrow-size) / -2)',
 			}
 		},
@@ -111,6 +125,10 @@ export default {
 		},
 	},
 	mounted() {
+		// Inside a modal the bubble must live in its focus trap to stay keyboard reachable.
+		// Vue inserts a new bubble where the previous one was, so always re-home it.
+		const container = this.anchor.closest('.modal-mask') ?? document.body
+		container.appendChild(this.$el)
 		this.startPositioning()
 		document.addEventListener('keydown', this.onKeydown)
 	},
@@ -155,8 +173,8 @@ export default {
 
 <style lang="scss" scoped>
 .nmc-onboarding-bubble {
-	// No ODS token matches the design's green; keep it in one place.
-	--nmc-onboarding-bubble-background: #93de8b;
+	// No ODS tokens match the design's greens; keep them in one place.
+	--nmc-onboarding-bubble-background: #90df8b;
 	--nmc-onboarding-bubble-text: #000;
 	--nmc-onboarding-arrow-size: 8px;
 
@@ -225,6 +243,14 @@ export default {
 		font-size: 14px;
 		line-height: 20px;
 		color: inherit;
+	}
+
+	&[data-variant='lime'] {
+		--nmc-onboarding-bubble-background: #b2dd6c;
+	}
+
+	&[data-variant='mint'] {
+		--nmc-onboarding-bubble-background: #7addb2;
 	}
 
 	&__arrow {

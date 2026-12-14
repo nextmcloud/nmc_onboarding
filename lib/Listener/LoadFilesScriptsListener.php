@@ -11,13 +11,10 @@ declare(strict_types=1);
 namespace OCA\NMC_Onboarding\Listener;
 
 use OCA\Files\Event\LoadAdditionalScriptsEvent;
-use OCA\NMC_Onboarding\AppInfo\Application;
-use OCA\NMC_Onboarding\Service\HintService;
-use OCP\AppFramework\Services\IInitialState;
+use OCA\NMC_Onboarding\Service\AssetLoader;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\IUserSession;
-use OCP\Util;
 
 /**
  * @template-implements IEventListener<LoadAdditionalScriptsEvent>
@@ -25,8 +22,7 @@ use OCP\Util;
 class LoadFilesScriptsListener implements IEventListener {
 
 	public function __construct(
-		private HintService $hintService,
-		private IInitialState $initialState,
+		private AssetLoader $assetLoader,
 		private IUserSession $userSession,
 	) {
 	}
@@ -37,19 +33,8 @@ class LoadFilesScriptsListener implements IEventListener {
 		}
 
 		$user = $this->userSession->getUser();
-		if ($user === null) {
-			return;
+		if ($user !== null) {
+			$this->assetLoader->load($user, 'files', 'files');
 		}
-
-		$pendingHints = $this->hintService->getPendingHints($user);
-		if ($pendingHints === []) {
-			return;
-		}
-
-		$this->initialState->provideInitialState('pendingHints', $pendingHints);
-		$this->initialState->provideInitialState('minViewportWidth', $this->hintService->getMinViewportWidth());
-
-		Util::addScript(Application::APP_ID, Application::APP_ID . '-main', 'files');
-		Util::addStyle(Application::APP_ID, Application::APP_ID . '-style');
 	}
 }

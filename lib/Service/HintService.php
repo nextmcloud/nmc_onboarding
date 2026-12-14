@@ -22,7 +22,7 @@ use OCP\IUser;
  */
 class HintService {
 
-	public const HINTS = ['add_button', 'share_button'];
+	public const HINTS = ['add_button', 'share_button', 'share_dialog', 'navigation', 'photos', 'albums'];
 
 	public const DEFAULT_MIN_VIEWPORT = 768;
 

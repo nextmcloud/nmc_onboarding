@@ -19,26 +19,77 @@ Vue.prototype.t = translate
 // Status.FINISHED of @nextcloud/upload
 const UPLOAD_FINISHED = 3
 
-const pendingHints = new Set(loadState('nmc_onboarding', 'pendingHints', []))
+const page = loadState('nmc_onboarding', 'page', 'files')
+const pendingHints = new Set(loadState('nmc_onboarding', 'pendingHints', [])
+	.filter((hintId) => HINTS[hintId]?.page === page))
 const minViewportWidth = loadState('nmc_onboarding', 'minViewportWidth', 768)
 const wideViewport = window.matchMedia(`(min-width: ${minViewportWidth}px)`)
+
+const triggeredHints = new Set()
+const shownHints = new Set()
 
 const state = Vue.observable({
 	hintId: null,
 	anchor: null,
-	blocked: true,
 })
 
-const isModalOpen = () => [...document.querySelectorAll('.modal-mask, [role="dialog"][aria-modal="true"]')]
-	.some((element) => element.getClientRects().length > 0)
+const isRendered = (element) => !!element && element.getClientRects().length > 0
+
+// A modal hides every hint except one anchored inside that modal.
+const isBlockedByModal = (anchor) => [...document.querySelectorAll('.modal-mask, [role="dialog"][aria-modal="true"]')]
+	.some((modal) => isRendered(modal) && !modal.contains(anchor))
+
+const candidates = () => [...pendingHints]
+	.filter((hintId) => HINTS[hintId].trigger === 'auto' || triggeredHints.has(hintId))
+	.sort((a, b) => HINTS[a].priority - HINTS[b].priority)
+
+const dismiss = async (hintId) => {
+	if (!pendingHints.delete(hintId)) {
+		return
+	}
+	triggeredHints.delete(hintId)
+	if (state.hintId === hintId) {
+		state.hintId = null
+		state.anchor = null
+	}
+	scheduleUpdate()
+
+	try {
+		await axios.post(generateUrl(`/apps/nmc_onboarding/hints/${hintId}/seen`))
+	} catch (error) {
+		console.error('[nmc_onboarding] Failed to store dismissed hint', hintId, error)
+	}
+}
 
 const update = () => {
-	state.blocked = !wideViewport.matches || isModalOpen()
-	state.anchor = state.hintId ? HINTS[state.hintId].findAnchor() : null
+	const current = state.hintId
+	if (current && shownHints.has(current) && HINTS[current].dismissWhenAnchorGone && !isRendered(HINTS[current].findAnchor())) {
+		dismiss(current)
+		return
+	}
+
+	let next = null
+	let anchor = null
+	if (wideViewport.matches) {
+		for (const hintId of candidates()) {
+			const candidateAnchor = HINTS[hintId].findAnchor()
+			if (isRendered(candidateAnchor) && !isBlockedByModal(candidateAnchor)) {
+				next = hintId
+				anchor = candidateAnchor
+				break
+			}
+		}
+	}
+
+	state.hintId = next
+	state.anchor = anchor
+	if (next) {
+		shownHints.add(next)
+	}
 }
 
 let frame = null
-const scheduleUpdate = () => {
+function scheduleUpdate() {
 	if (frame !== null) {
 		return
 	}
@@ -48,31 +99,11 @@ const scheduleUpdate = () => {
 	})
 }
 
-const isVisible = () => state.hintId !== null && state.anchor !== null && !state.blocked
-
-const dismiss = async () => {
-	const hintId = state.hintId
-	state.hintId = null
-	state.anchor = null
-	pendingHints.delete(hintId)
-
-	try {
-		await axios.post(generateUrl(`/apps/nmc_onboarding/hints/${hintId}/seen`))
-	} catch (error) {
-		console.error('[nmc_onboarding] Failed to store dismissed hint', hintId, error)
+const trigger = (hintId) => {
+	if (pendingHints.has(hintId)) {
+		triggeredHints.add(hintId)
+		scheduleUpdate()
 	}
-}
-
-// Only one bubble at a time: a newly triggered hint replaces (and completes) the current one.
-const activate = (hintId) => {
-	if (!pendingHints.has(hintId) || state.hintId === hintId) {
-		return
-	}
-	if (state.hintId !== null) {
-		dismiss()
-	}
-	state.hintId = hintId
-	scheduleUpdate()
 }
 
 // The Files app creates the shared uploader lazily, so poll for it briefly.
@@ -97,25 +128,44 @@ const onItemAdded = (callback) => {
 		.catch((error) => console.error('[nmc_onboarding]', error))
 }
 
+const subscribeFilesTriggers = () => {
+	if (pendingHints.has('share_button')) {
+		onItemAdded(() => {
+			// Adding content means the Add hint has served its purpose.
+			dismiss('add_button')
+			trigger('share_button')
+		})
+	}
+	if (pendingHints.has('navigation')) {
+		subscribe('files_sharing:share:created', () => trigger('navigation'))
+		subscribe('files:favorites:added', () => trigger('navigation'))
+	}
+}
+
 const mountBubble = () => {
 	const el = document.createElement('div')
 	document.body.appendChild(el)
 
 	new Vue({
-		render: (h) => isVisible()
-			? h(OnboardingBubble, {
-				key: state.hintId,
-				props: {
-					hintId: state.hintId,
-					anchor: state.anchor,
-					placement: HINTS[state.hintId].placement,
-					distance: HINTS[state.hintId].distance,
-					title: HINTS[state.hintId].title(),
-					text: HINTS[state.hintId].text(),
-				},
-				on: { close: dismiss },
-			})
-			: null,
+		render: (h) => {
+			const hint = HINTS[state.hintId]
+			return hint && state.anchor
+				? h(OnboardingBubble, {
+					key: state.hintId,
+					props: {
+						hintId: state.hintId,
+						anchor: state.anchor,
+						placement: hint.placement,
+						distance: hint.offset,
+						arrowInset: hint.arrowInset,
+						variant: hint.variant,
+						title: hint.title(),
+						text: hint.text(),
+					},
+					on: { close: () => dismiss(state.hintId) },
+				})
+				: null
+		},
 	}).$mount(el)
 }
 
@@ -127,15 +177,16 @@ const init = () => {
 
 	// Using the highlighted control counts as having seen its hint.
 	document.addEventListener('click', (event) => {
-		if (isVisible() && state.anchor.contains(event.target)) {
-			dismiss()
+		const hintId = state.hintId
+		if (hintId && HINTS[hintId].dismissOnAnchorClick !== false && state.anchor?.contains(event.target)) {
+			dismiss(hintId)
 		}
 	}, true)
 
-	if (pendingHints.has('share_button')) {
-		onItemAdded(() => activate('share_button'))
+	if (page === 'files') {
+		subscribeFilesTriggers()
 	}
-	activate('add_button')
+	scheduleUpdate()
 }
 
 if (pendingHints.size > 0) {
