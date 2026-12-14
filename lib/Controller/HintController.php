@@ -43,4 +43,15 @@ class HintController extends Controller {
 		$this->hintService->markSeen($this->userId, $hint);
 		return new DataResponse([]);
 	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/hints/reset')]
+	public function reset(): DataResponse {
+		if ($this->userId === null) {
+			return new DataResponse([], Http::STATUS_UNAUTHORIZED);
+		}
+
+		$this->hintService->reset($this->userId);
+		return new DataResponse([]);
+	}
 }

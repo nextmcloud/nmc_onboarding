@@ -8,6 +8,7 @@ import { join } from 'node:path'
 
 export default createAppConfig({
 	main: join(__dirname, 'src', 'main.js'),
+	settings: join(__dirname, 'src', 'settings.js'),
 }, {
 	thirdPartyLicense: false,
 	config: {

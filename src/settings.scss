@@ -1,0 +1,14 @@
+#nmc-onboarding-settings {
+	.nmc-onboarding-settings__status,
+	.nmc-onboarding-settings__error {
+		margin-top: 8px;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	.nmc-onboarding-settings__error {
+		color: var(--mode-functional-destructive-standard, var(--color-error-text));
+	}
+}

@@ -4,7 +4,12 @@
         "Use \"+ Add\" to upload files and folders or to create new folders. You can also simply drag and drop files into this window. From package M onwards, you can create Office documents here as well.": "Use \"+ Add\" to upload files and folders or to create new folders. You can also simply drag and drop files into this window. From package M onwards, you can create Office documents here as well.",
         "Ready to share?": "Ready to share?",
         "Would you like to share your file or folder with others? This button lets you decide how and with whom you share your content.": "Would you like to share your file or folder with others? This button lets you decide how and with whom you share your content.",
-        "Close hint": "Close hint"
+        "Close hint": "Close hint",
+        "Hints & tips": "Hints & tips",
+        "Tips explain the main features of MagentaCLOUD when you use them for the first time. Show them again to see all tips once more.": "Tips explain the main features of MagentaCLOUD when you use them for the first time. Show them again to see all tips once more.",
+        "Show tips again": "Show tips again",
+        "Tips will appear again as soon as you use the respective feature.": "Tips will appear again as soon as you use the respective feature.",
+        "Your setting could not be saved. Please try again later.": "Your setting could not be saved. Please try again later."
     },
     "pluralForm": "nplurals=2; plural=(n != 1);"
 }

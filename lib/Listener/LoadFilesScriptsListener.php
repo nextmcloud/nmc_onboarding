@@ -41,12 +41,13 @@ class LoadFilesScriptsListener implements IEventListener {
 			return;
 		}
 
-		$pendingHints = $this->hintService->getPendingHints($user->getUID());
+		$pendingHints = $this->hintService->getPendingHints($user);
 		if ($pendingHints === []) {
 			return;
 		}
 
 		$this->initialState->provideInitialState('pendingHints', $pendingHints);
+		$this->initialState->provideInitialState('minViewportWidth', $this->hintService->getMinViewportWidth());
 
 		Util::addScript(Application::APP_ID, Application::APP_ID . '-main', 'files');
 		Util::addStyle(Application::APP_ID, Application::APP_ID . '-style');

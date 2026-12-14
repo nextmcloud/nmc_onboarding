@@ -16,13 +16,12 @@ import { HINTS } from './hints.js'
 
 Vue.prototype.t = translate
 
-// TODO: confirm the "M" breakpoint with design.
-const MIN_VIEWPORT_WIDTH = 768
 // Status.FINISHED of @nextcloud/upload
 const UPLOAD_FINISHED = 3
 
 const pendingHints = new Set(loadState('nmc_onboarding', 'pendingHints', []))
-const wideViewport = window.matchMedia(`(min-width: ${MIN_VIEWPORT_WIDTH}px)`)
+const minViewportWidth = loadState('nmc_onboarding', 'minViewportWidth', 768)
+const wideViewport = window.matchMedia(`(min-width: ${minViewportWidth}px)`)
 
 const state = Vue.observable({
 	hintId: null,
