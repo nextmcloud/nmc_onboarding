@@ -1,0 +1,42 @@
+{
+	"name": "nmc_onboarding",
+	"description": "MagentaCLOUD onboarding hints",
+	"version": "0.1.0",
+	"author": "T-Systems International",
+	"license": "AGPL-3.0-or-later",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "vite --mode production build",
+		"dev": "vite --mode development build",
+		"watch": "vite --mode development build --watch",
+		"lint": "eslint --ext .js,.vue src",
+		"lint:fix": "eslint --ext .js,.vue src --fix",
+		"stylelint": "stylelint src/**/*.scss src/**/*.vue",
+		"stylelint:fix": "stylelint src/**/*.scss src/**/*.vue --fix"
+	},
+	"dependencies": {
+		"@floating-ui/dom": "^1.7.4",
+		"@nextcloud/axios": "^2.5.1",
+		"@nextcloud/event-bus": "^3.3.1",
+		"@nextcloud/initial-state": "^2.2.0",
+		"@nextcloud/l10n": "^3.1.0",
+		"@nextcloud/router": "^3.0.1",
+		"vue": "^2.7.16"
+	},
+	"browserslist": [
+		"extends @nextcloud/browserslist-config"
+	],
+	"engines": {
+		"node": "^20.0.0",
+		"npm": "^10.0.0"
+	},
+	"devDependencies": {
+		"@nextcloud/browserslist-config": "^3.0.1",
+		"@nextcloud/eslint-config": "^8.4.1",
+		"@nextcloud/stylelint-config": "^3.0.1",
+		"@nextcloud/vite-config": "1.5.2",
+		"sass": "^1.79.5",
+		"vite": "5.4.14"
+	}
+}

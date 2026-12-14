@@ -1,0 +1,10 @@
+{
+    "translations": {
+        "Welcome to your MagentaCLOUD!": "Willkommen in Ihrer MagentaCLOUD!",
+        "Use \"+ Add\" to upload files and folders or to create new folders. You can also simply drag and drop files into this window. From package M onwards, you can create Office documents here as well.": "Über „+ Hinzufügen“ können Sie Dateien und Ordner hochladen oder neue Ordner erstellen. Dateien können Sie auch einfach per Drag & Drop in dieses Fenster ziehen. Ab dem Paket M lassen sich hier zusätzlich auch Office-Dokumente erstellen.",
+        "Ready to share?": "Bereit zum Teilen?",
+        "Would you like to share your file or folder with others? This button lets you decide how and with whom you share your content.": "Möchten Sie Ihre Datei oder Ihren Ordner mit anderen teilen? Über diesen Button entscheiden Sie, wie und mit wem Sie Ihre Inhalte teilen möchten.",
+        "Close hint": "Hinweis schließen"
+    },
+    "pluralForm": "nplurals=2; plural=(n != 1);"
+}
