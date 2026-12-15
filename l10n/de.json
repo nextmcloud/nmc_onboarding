@@ -1,0 +1,23 @@
+{
+    "translations": {
+        "Welcome to your MagentaCLOUD!": "Willkommen in Ihrer MagentaCLOUD!",
+        "Use \"+ Add\" to upload files and folders or to create new folders. You can also simply drag and drop files into this window. From package M onwards, you can create Office documents here as well.": "Über „+ Hinzufügen“ können Sie Dateien und Ordner hochladen oder neue Ordner erstellen. Dateien können Sie auch einfach per Drag & Drop in dieses Fenster ziehen. Ab dem Paket M lassen sich hier zusätzlich auch Office-Dokumente erstellen.",
+        "Ready to share?": "Bereit zum Teilen?",
+        "Would you like to share your file or folder with others? This button lets you decide how and with whom you share your content.": "Möchten Sie Ihre Datei oder Ihren Ordner mit anderen teilen? Über diesen Button entscheiden Sie, wie und mit wem Sie Ihre Inhalte teilen möchten.",
+        "Close hint": "Hinweis schließen",
+        "Tips will appear again as soon as you use the respective feature.": "Tipps erscheinen wieder, sobald Sie die jeweilige Funktion nutzen.",
+        "Your setting could not be saved. Please try again later.": "Ihre Einstellung konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut.",
+        "Show hints & tips": "Hinweise & Tipps anzeigen",
+        "Enable this option to see all tips and hints once more. They will appear again when you use the respective feature.": "Aktivieren Sie diese Option, um alle Tipps und Hinweise noch einmal zu sehen. Sie erscheinen dann erneut, wenn Sie die jeweilige Funktion nutzen.",
+        "Show tips & hints": "Zeige Tipps & Hinweise an",
+        "How do you want to share?": "Wie möchten Sie teilen?",
+        "Enter an email address at the top to send the link to the file or folder directly by email. Or create a link that is copied to your clipboard – to paste and pass on wherever you like.": "Geben Sie oben eine E-Mail-Adresse ein und versenden Sie den Link zur Datei bzw. zum Ordner direkt per E-Mail. Oder erstellen Sie einen Link, der in Ihre Zwischenablage kopiert wird – zum Einfügen und Weitergeben, überall wo Sie möchten.",
+        "Everything at a glance": "Alles im Blick",
+        "In this menu you can filter by favorites or shared content. Deleted data first ends up in the trash, where you can restore it. In the display settings you can adjust your view. At the very bottom you always see your storage usage.": "In diesem Menü können Sie nach Favoriten oder geteilten Inhalten filtern. Gelöschte Daten landen zunächst im Papierkorb und lassen sich dort wiederherstellen. In den Anzeigeeinstellungen können Sie Ihre Ansicht anpassen. Ganz unten haben Sie immer Ihren Speicherverbrauch im Blick.",
+        "Your photos & videos at a glance": "Ihre Fotos & Videos im Überblick",
+        "Here you can view and organize your photos and videos. In the left menu you filter by photos, videos or favorites. Under “Albums” you can put together your own collections and share them with others.": "Hier können Sie Ihre Fotos und Videos ansehen und organisieren. Im linken Menü filtern Sie zum Beispiel nach Fotos, Videos oder Favoriten. Unter „Alben“ können Sie eigene Sammlungen zusammenstellen und mit anderen teilen.",
+        "Your first album starts here": "Ihr erstes Album beginnt hier",
+        "Use “Create album” to create a new album. In the following dialog you give it a name and then select the photos and videos that belong to it.": "Über „Album erstellen“ können Sie ein neues Album anlegen. Im folgenden Dialog geben Sie ihm einen Namen und wählen anschließend die Fotos und Videos aus, die dazugehören sollen."
+    },
+    "pluralForm": "nplurals=2; plural=(n != 1);"
+}

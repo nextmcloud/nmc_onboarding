@@ -1,0 +1,23 @@
+{
+    "translations": {
+        "Welcome to your MagentaCLOUD!": "Welcome to your MagentaCLOUD!",
+        "Use \"+ Add\" to upload files and folders or to create new folders. You can also simply drag and drop files into this window. From package M onwards, you can create Office documents here as well.": "Use \"+ Add\" to upload files and folders or to create new folders. You can also simply drag and drop files into this window. From package M onwards, you can create Office documents here as well.",
+        "Ready to share?": "Ready to share?",
+        "Would you like to share your file or folder with others? This button lets you decide how and with whom you share your content.": "Would you like to share your file or folder with others? This button lets you decide how and with whom you share your content.",
+        "Close hint": "Close hint",
+        "Tips will appear again as soon as you use the respective feature.": "Tips will appear again as soon as you use the respective feature.",
+        "Your setting could not be saved. Please try again later.": "Your setting could not be saved. Please try again later.",
+        "Show hints & tips": "Show hints & tips",
+        "Enable this option to see all tips and hints once more. They will appear again when you use the respective feature.": "Enable this option to see all tips and hints once more. They will appear again when you use the respective feature.",
+        "Show tips & hints": "Show tips & hints",
+        "How do you want to share?": "How do you want to share?",
+        "Enter an email address at the top to send the link to the file or folder directly by email. Or create a link that is copied to your clipboard – to paste and pass on wherever you like.": "Enter an email address at the top to send the link to the file or folder directly by email. Or create a link that is copied to your clipboard – to paste and pass on wherever you like.",
+        "Everything at a glance": "Everything at a glance",
+        "In this menu you can filter by favorites or shared content. Deleted data first ends up in the trash, where you can restore it. In the display settings you can adjust your view. At the very bottom you always see your storage usage.": "In this menu you can filter by favorites or shared content. Deleted data first ends up in the trash, where you can restore it. In the display settings you can adjust your view. At the very bottom you always see your storage usage.",
+        "Your photos & videos at a glance": "Your photos & videos at a glance",
+        "Here you can view and organize your photos and videos. In the left menu you filter by photos, videos or favorites. Under “Albums” you can put together your own collections and share them with others.": "Here you can view and organize your photos and videos. In the left menu you filter by photos, videos or favorites. Under “Albums” you can put together your own collections and share them with others.",
+        "Your first album starts here": "Your first album starts here",
+        "Use “Create album” to create a new album. In the following dialog you give it a name and then select the photos and videos that belong to it.": "Use “Create album” to create a new album. In the following dialog you give it a name and then select the photos and videos that belong to it."
+    },
+    "pluralForm": "nplurals=2; plural=(n != 1);"
+}

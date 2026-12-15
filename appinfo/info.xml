@@ -5,7 +5,7 @@
     <name>MagentaCLOUD Onboarding</name>
     <summary>Contextual onboarding hints for new users</summary>
     <description><![CDATA[Shows one-time speech bubbles in Files that introduce new users to key actions such as adding and sharing content.]]></description>
-    <version>0.1.0</version>
+    <version>0.3.0</version>
     <licence>agpl</licence>
     <author>T-Systems International</author>
     <namespace>NMC_Onboarding</namespace>
@@ -13,4 +13,11 @@
     <dependencies>
         <nextcloud min-version="32" max-version="34"/>
     </dependencies>
+    <commands>
+        <command>OCA\NMC_Onboarding\Command\Reset</command>
+        <command>OCA\NMC_Onboarding\Command\Status</command>
+    </commands>
+    <settings>
+        <personal>OCA\NMC_Onboarding\Settings\Personal</personal>
+    </settings>
 </info>
